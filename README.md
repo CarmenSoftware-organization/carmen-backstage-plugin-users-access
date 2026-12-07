@@ -1,4 +1,4 @@
-# backstage-plugin-users-access
+# carmen-backstage-plugin-users-access
 
 Users & Access plugin for [Carmen Blue Backstage](https://github.com/CarmenSoftware-organization/carmen-backstage).
 
@@ -8,7 +8,7 @@ registers `plugin.ts` in `src/plugins/registry.ts`.
 ## Install in the host
 
 ```bash
-git submodule add https://github.com/CarmenSoftware-organization/backstage-plugin-users-access.git src/plugins/usersAccess
+git submodule add https://github.com/CarmenSoftware-organization/carmen-backstage-plugin-users-access.git src/plugins/usersAccess
 ```
 
 The mount path must be exactly `src/plugins/usersAccess`: the plugin imports core
