@@ -9,7 +9,7 @@ import { HIT_SLOP_44 } from '../../../../lib/hitSlop';
 import { UNRESOLVED_CLUSTER_ID } from '../../../../utils/permissions';
 import { latestActor } from '../../../../utils/audit';
 import { useI18n } from '../../../../hooks/useI18n';
-import { en } from '../../../../i18n/en';
+import { en } from '../../i18n/en';
 
 export interface AccessCluster {
   id: string;
