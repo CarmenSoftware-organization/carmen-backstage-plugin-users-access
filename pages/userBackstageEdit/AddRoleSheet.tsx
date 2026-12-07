@@ -1,18 +1,18 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { Button } from '../../components/ui/button';
-import { Label } from '../../components/ui/label';
+import { Button } from '../../../../components/ui/button';
+import { Label } from '../../../../components/ui/label';
 import {
   Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger,
-} from '../../components/ui/sheet';
-import { ClusterPicker } from '../../components/ClusterPicker';
-import { useUnsavedChanges } from '../../hooks/useUnsavedChanges';
-import { useGlobalShortcuts } from '../../components/KeyboardShortcuts';
+} from '../../../../components/ui/sheet';
+import { ClusterPicker } from '../../../../components/ClusterPicker';
+import { useUnsavedChanges } from '../../../../hooks/useUnsavedChanges';
+import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
 import userRoleService from '../../services/userRoleService';
-import { parseApiError } from '../../utils/errorParser';
+import { parseApiError } from '../../../../utils/errorParser';
 import { Loader2, Plus } from 'lucide-react';
 import { toast } from 'sonner';
-import type { Scope } from '../../types';
-import { useI18n } from '../../hooks/useI18n';
+import type { Scope } from '../../../../types';
+import { useI18n } from '../../../../hooks/useI18n';
 
 const selectClassName =
   'flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring';

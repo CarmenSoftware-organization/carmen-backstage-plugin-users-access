@@ -1,5 +1,5 @@
-import api from './api';
-import type { UserRoleAssignment, Scope } from '../types';
+import api from '../../../services/api';
+import type { UserRoleAssignment, Scope } from '../../../types';
 
 const userRoleService = {
   list: async (userId: string): Promise<UserRoleAssignment[]> => {

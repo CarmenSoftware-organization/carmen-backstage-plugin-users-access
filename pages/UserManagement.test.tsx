@@ -26,7 +26,7 @@ const makeLocalStorage = () => {
   };
 };
 
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -39,11 +39,11 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../context/AuthContext', () => ({
+vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
-vi.mock('../services/userService', () => ({
+vi.mock('../../../services/userService', () => ({
   default: {
     getAll: vi.fn(),
     delete: vi.fn(),
@@ -54,7 +54,7 @@ vi.mock('../services/userService', () => ({
 }));
 
 import UserManagement from './UserManagement';
-import userService from '../services/userService';
+import userService from '../../../services/userService';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

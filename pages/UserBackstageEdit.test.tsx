@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -16,27 +16,27 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../context/AuthContext', () => ({
+vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() }));
 vi.mock('sonner', () => ({ toast }));
 
-vi.mock('../services/userService', () => ({ default: { getById: vi.fn() } }));
+vi.mock('../../../services/userService', () => ({ default: { getById: vi.fn() } }));
 vi.mock('../services/userRoleService', () => ({ default: { list: vi.fn(), add: vi.fn(), remove: vi.fn() } }));
 // The page enriches each grant with its actor from the registry endpoint — the per-user
 // roles endpoint carries no audit. Mocked so the test never reaches real axios.
 vi.mock('../services/userBackstageService', () => ({ default: { getAll: vi.fn() } }));
 vi.mock('../services/roleService', () => ({ default: { getAll: vi.fn() } }));
-vi.mock('../services/clusterService', () => ({ default: { getAll: vi.fn() } }));
+vi.mock('../../../services/clusterService', () => ({ default: { getAll: vi.fn() } }));
 
 import UserBackstageEdit from './UserBackstageEdit';
-import userService from '../services/userService';
+import userService from '../../../services/userService';
 import userRoleService from '../services/userRoleService';
 import userBackstageService from '../services/userBackstageService';
 import roleService from '../services/roleService';
-import clusterService from '../services/clusterService';
+import clusterService from '../../../services/clusterService';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

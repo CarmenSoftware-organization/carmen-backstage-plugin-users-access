@@ -1,31 +1,31 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useParams } from "react-router-dom";
-import Layout from "../components/Layout";
-import { PageHeader } from "../components/PageHeader";
+import Layout from "../../../components/Layout";
+import { PageHeader } from "../../../components/PageHeader";
 import { AccessReachBand } from "./userBackstageEdit/AccessReachBand";
 import { RoleGrantList } from "./userBackstageEdit/RoleGrantList";
 import { MembershipCard, type MembershipFacts } from "./userBackstageEdit/MembershipCard";
 import { AddRoleSheet } from "./userBackstageEdit/AddRoleSheet";
-import userService from "../services/userService";
+import userService from "../../../services/userService";
 import userBackstageService from "../services/userBackstageService";
 import userRoleService from "../services/userRoleService";
 import roleService from "../services/roleService";
-import { fetchAllPages, type PagedResponse } from "../utils/fetchAllPages";
-import { fetchClustersByIds, keyOfOption } from "../components/ClusterPicker";
-import { useHydratedOptions } from "../hooks/useHydratedOptions";
-import type { ClusterOption } from "../hooks/useClusterSearch";
-import { getErrorDetail, parseApiError } from "../utils/errorParser";
-import { normalizeAudit, type AuditActor } from "../utils/audit";
-import { Badge } from "../components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../components/ui/card";
-import { Skeleton } from "../components/ui/skeleton";
-import { DevDebugSheet } from "../components/ui/dev-debug-sheet";
-import { ConfirmDialog } from "../components/ui/confirm-dialog";
-import Can from "../components/Can";
+import { fetchAllPages, type PagedResponse } from "../../../utils/fetchAllPages";
+import { fetchClustersByIds, keyOfOption } from "../../../components/ClusterPicker";
+import { useHydratedOptions } from "../../../hooks/useHydratedOptions";
+import type { ClusterOption } from "../../../hooks/useClusterSearch";
+import { getErrorDetail, parseApiError } from "../../../utils/errorParser";
+import { normalizeAudit, type AuditActor } from "../../../utils/audit";
+import { Badge } from "../../../components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../../components/ui/card";
+import { Skeleton } from "../../../components/ui/skeleton";
+import { DevDebugSheet } from "../../../components/ui/dev-debug-sheet";
+import { ConfirmDialog } from "../../../components/ui/confirm-dialog";
+import Can from "../../../components/Can";
 import { ShieldCheck, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
-import type { UserRoleAssignment } from "../types";
-import { useI18n } from '../hooks/useI18n';
+import type { UserRoleAssignment } from "../../../types";
+import { useI18n } from '../../../hooks/useI18n';
 
 /**
  * The `/api-system/user/:id` record, as far as this page reads it. Page-local on purpose:

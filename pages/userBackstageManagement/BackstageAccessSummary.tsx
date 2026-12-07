@@ -1,10 +1,10 @@
-import { Card } from '../../components/ui/card';
-import { Skeleton } from '../../components/ui/skeleton';
-import { FetchErrorState } from '../../components/FetchErrorState';
+import { Card } from '../../../../components/ui/card';
+import { Skeleton } from '../../../../components/ui/skeleton';
+import { FetchErrorState } from '../../../../components/FetchErrorState';
 import { AlertTriangle, Info } from 'lucide-react';
-import { cn } from '../../lib/utils';
-import type { BackstageUserRegistrySummary } from '../../types';
-import { useI18n } from '../../hooks/useI18n';
+import { cn } from '../../../../lib/utils';
+import type { BackstageUserRegistrySummary } from '../../../../types';
+import { useI18n } from '../../../../hooks/useI18n';
 
 interface BackstageAccessSummaryProps {
   /**

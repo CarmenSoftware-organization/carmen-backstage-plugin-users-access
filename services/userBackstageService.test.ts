@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import userBackstageService from './userBackstageService';
-import api from './api';
-import type { BackstageUserRow } from '../types';
+import api from '../../../services/api';
+import type { BackstageUserRow } from '../../../types';
 
-vi.mock('./api', () => ({
+vi.mock('../../../services/api', () => ({
   default: { get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn() },
 }));
 

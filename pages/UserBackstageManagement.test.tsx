@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import type { BackstageUserRow, BackstageUserRoleAssignment } from '../types';
+import type { BackstageUserRow, BackstageUserRoleAssignment } from '../../../types';
 
 beforeAll(() => {
   if (!Element.prototype.hasPointerCapture) Element.prototype.hasPointerCapture = () => false;
@@ -32,7 +32,7 @@ const makeLocalStorage = () => {
   };
 };
 
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -42,7 +42,7 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../context/AuthContext', () => ({
+vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
@@ -67,18 +67,18 @@ vi.mock('../services/userRoleService', () => ({
   default: { remove: vi.fn(), list: vi.fn(), add: vi.fn() },
 }));
 vi.mock('../services/roleService', () => ({ default: { getAll: vi.fn() } }));
-vi.mock('../services/clusterService', () => ({ default: { getAll: vi.fn() } }));
+vi.mock('../../../services/clusterService', () => ({ default: { getAll: vi.fn() } }));
 
 // Real CSV generation writes through an anchor + object URL jsdom does not
 // implement; the page's contract here is "one row per role assignment".
 const csv = vi.hoisted(() => ({ generateCSV: vi.fn(() => 'csv-body'), downloadCSV: vi.fn() }));
-vi.mock('../utils/csvExport', () => csv);
+vi.mock('../../../utils/csvExport', () => csv);
 
 import UserBackstageManagement from './UserBackstageManagement';
 import userBackstageService from '../services/userBackstageService';
 import userRoleService from '../services/userRoleService';
 import roleService from '../services/roleService';
-import clusterService from '../services/clusterService';
+import clusterService from '../../../services/clusterService';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

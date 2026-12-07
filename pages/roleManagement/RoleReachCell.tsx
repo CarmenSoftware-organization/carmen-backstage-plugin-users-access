@@ -1,6 +1,6 @@
 import { AlertTriangle } from 'lucide-react';
-import { cn } from '../../lib/utils';
-import { useI18n } from '../../hooks/useI18n';
+import { cn } from '../../../../lib/utils';
+import { useI18n } from '../../../../hooks/useI18n';
 
 interface RoleReachCellProps {
   name: string;

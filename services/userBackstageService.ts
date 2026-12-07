@@ -1,10 +1,10 @@
-import api from './api';
-import { buildQuery } from '../utils/buildQuery';
+import api from '../../../services/api';
+import { buildQuery } from '../../../utils/buildQuery';
 import type {
   PaginateParams,
   BackstageUserScope,
   BackstageUsersResponse,
-} from '../types';
+} from '../../../types';
 
 const defaultSearchFields = ['username', 'email'];
 

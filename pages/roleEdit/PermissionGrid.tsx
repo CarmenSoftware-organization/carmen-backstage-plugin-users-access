@@ -1,7 +1,7 @@
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
-import { cn } from '../../lib/utils';
-import { useI18n } from '../../hooks/useI18n';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
+import { cn } from '../../../../lib/utils';
+import { useI18n } from '../../../../hooks/useI18n';
 import { isEscalationKey } from '../../utils/permissionRisk';
 import { groupGrantRows, resourceMeta } from './grantGroups';
 

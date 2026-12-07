@@ -1,12 +1,12 @@
-import { Button } from '../../components/ui/button';
+import { Button } from '../../../../components/ui/button';
 import { ScopeRail } from '../userBackstageManagement/roleChips';
-import Can from '../../components/Can';
+import Can from '../../../../components/Can';
 import { AlertTriangle, Trash2 } from 'lucide-react';
-import { relativeTime } from '../../utils/relativeTime';
-import type { AuditActor } from '../../utils/audit';
-import type { UserRoleAssignment } from '../../types';
-import { useI18n } from '../../hooks/useI18n';
-import type { TFunction } from '../../i18n/types';
+import { relativeTime } from '../../../../utils/relativeTime';
+import type { AuditActor } from '../../../../utils/audit';
+import type { UserRoleAssignment } from '../../../../types';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { TFunction } from '../../../../i18n/types';
 
 const fmtDateTime = (v?: string) => {
   if (!v) return '';

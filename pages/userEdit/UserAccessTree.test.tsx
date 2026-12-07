@@ -13,7 +13,7 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../../context/AuthContext', () => ({
+vi.mock('../../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 

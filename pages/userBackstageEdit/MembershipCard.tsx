@@ -1,7 +1,7 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
-import { Badge } from '../../components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { Badge } from '../../../../components/ui/badge';
 import { Building2 } from 'lucide-react';
-import { useI18n } from '../../hooks/useI18n';
+import { useI18n } from '../../../../hooks/useI18n';
 
 /**
  * Where the holder sits in the tenant tree. This is *not* platform privilege — it is the

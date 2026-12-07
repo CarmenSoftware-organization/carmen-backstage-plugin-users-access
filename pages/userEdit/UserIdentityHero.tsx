@@ -1,9 +1,9 @@
-import { Card } from '../../components/ui/card';
-import { Badge } from '../../components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '../../components/ui/avatar';
-import { AuditMeta } from '../../components/AuditMeta';
-import type { NormalizedAudit } from '../../utils/audit';
-import { useI18n } from '../../hooks/useI18n';
+import { Card } from '../../../../components/ui/card';
+import { Badge } from '../../../../components/ui/badge';
+import { Avatar, AvatarFallback, AvatarImage } from '../../../../components/ui/avatar';
+import { AuditMeta } from '../../../../components/AuditMeta';
+import type { NormalizedAudit } from '../../../../utils/audit';
+import { useI18n } from '../../../../hooks/useI18n';
 
 interface UserIdentityHeroProps {
   name: string;

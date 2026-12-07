@@ -24,7 +24,7 @@ const makeLocalStorage = () => {
   };
 };
 
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -44,14 +44,14 @@ const auth = vi.hoisted(() => ({
   adminScope: { all: false, clusters: [] as { id: string }[] },
   effectivePermissions: { is_super_admin: false, backstage: [] as string[], clusters: {} as Record<string, string[]> },
 }));
-vi.mock('../context/AuthContext', () => ({
+vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
 // ตัดที่ชั้น service เพื่อให้ FeatureFlagProvider ตัวจริงทำงาน — คีย์ที่ไม่ได้ส่งมาได้ค่าตั้งต้น
 // `active` ด่านฟีเจอร์จึงปล่อยผ่าน และเทสต์นี้ยังวัดเรื่อง requireSuperAdmin ตามเดิม
 // Mocked at the service boundary so the real provider runs and the feature gate passes.
-vi.mock('../services/featureFlagService', () => ({
+vi.mock('../../../services/featureFlagService', () => ({
   default: { getAll: vi.fn(async () => ({})), update: vi.fn(async () => ({})) },
 }));
 
@@ -62,17 +62,17 @@ vi.mock('../services/superAdminService', () => ({
     remove: vi.fn(),
   },
 }));
-vi.mock('../services/userService', () => ({
+vi.mock('../../../services/userService', () => ({
   default: {
     getAll: vi.fn(),
   },
 }));
 
 import SuperAdminManagement from './SuperAdminManagement';
-import PrivateRoute from '../components/PrivateRoute';
-import { FeatureFlagProvider } from '../context/FeatureFlagContext';
+import PrivateRoute from '../../../components/PrivateRoute';
+import { FeatureFlagProvider } from '../../../context/FeatureFlagContext';
 import superAdminService from '../services/superAdminService';
-import userService from '../services/userService';
+import userService from '../../../services/userService';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

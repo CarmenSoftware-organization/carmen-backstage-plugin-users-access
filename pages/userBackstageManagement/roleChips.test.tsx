@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { hasBackstageWide, ScopeRail, RoleChips } from './roleChips';
-import type { BackstageUserRoleAssignment } from '../../types';
+import type { BackstageUserRoleAssignment } from '../../../../types';
 
 const backstageRole = (overrides: Partial<BackstageUserRoleAssignment> = {}): BackstageUserRoleAssignment => ({
   id: 'assign-1',

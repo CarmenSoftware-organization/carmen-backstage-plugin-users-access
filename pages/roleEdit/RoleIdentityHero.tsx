@@ -1,10 +1,10 @@
 import { ShieldCheck, AlertTriangle } from 'lucide-react';
-import { Card } from '../../components/ui/card';
-import { Badge } from '../../components/ui/badge';
-import { AuditMeta } from '../../components/AuditMeta';
-import type { NormalizedAudit } from '../../utils/audit';
-import type { TFunction } from '../../i18n/types';
-import { useI18n } from '../../hooks/useI18n';
+import { Card } from '../../../../components/ui/card';
+import { Badge } from '../../../../components/ui/badge';
+import { AuditMeta } from '../../../../components/AuditMeta';
+import type { NormalizedAudit } from '../../../../utils/audit';
+import type { TFunction } from '../../../../i18n/types';
+import { useI18n } from '../../../../hooks/useI18n';
 
 const resourceOf = (key: string) => {
   const i = key.indexOf('.');

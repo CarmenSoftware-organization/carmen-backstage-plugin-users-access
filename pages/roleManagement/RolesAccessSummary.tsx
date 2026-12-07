@@ -1,12 +1,12 @@
 import { Fragment } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Card } from '../../components/ui/card';
-import { Skeleton } from '../../components/ui/skeleton';
-import { FetchErrorState } from '../../components/FetchErrorState';
-import { cn } from '../../lib/utils';
-import type { RolesSummaryData } from '../../types';
-import { useI18n } from '../../hooks/useI18n';
+import { Card } from '../../../../components/ui/card';
+import { Skeleton } from '../../../../components/ui/skeleton';
+import { FetchErrorState } from '../../../../components/FetchErrorState';
+import { cn } from '../../../../lib/utils';
+import type { RolesSummaryData } from '../../../../types';
+import { useI18n } from '../../../../hooks/useI18n';
 
 interface RolesAccessSummaryProps {
   summary: RolesSummaryData | null;

@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -15,13 +15,13 @@ const toast = vi.hoisted(() => ({
 }));
 vi.mock('sonner', () => ({ toast }));
 
-vi.mock('../services/permissionService', () => ({
+vi.mock('../../../services/permissionService', () => ({
   default: { getCatalog: vi.fn(), getMyBackstagePermissions: vi.fn() },
 }));
 
 import PermissionCatalog from './PermissionCatalog';
-import permissionService from '../services/permissionService';
-import type { PermissionCatalogItem } from '../types';
+import permissionService from '../../../services/permissionService';
+import type { PermissionCatalogItem } from '../../../types';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

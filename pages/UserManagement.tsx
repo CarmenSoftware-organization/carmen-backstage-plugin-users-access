@@ -1,50 +1,50 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
-import { useGlobalShortcuts } from '../components/KeyboardShortcuts';
+import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
 import { useNavigate, Link } from "react-router-dom";
-import Layout from "../components/Layout";
-import { PageHeader } from "../components/PageHeader";
+import Layout from "../../../components/Layout";
+import { PageHeader } from "../../../components/PageHeader";
 import { UserDirectorySummary } from "./userManagement/UserDirectorySummary";
-import type { UserSummaryData } from "../types";
-import userService from "../services/userService";
-import { getErrorDetail, devLog } from '../utils/errorParser';
-import { useAuth } from '../context/AuthContext';
-import { useI18n } from '../hooks/useI18n';
+import type { UserSummaryData } from "../../../types";
+import userService from "../../../services/userService";
+import { getErrorDetail, devLog } from '../../../utils/errorParser';
+import { useAuth } from '../../../context/AuthContext';
+import { useI18n } from '../../../hooks/useI18n';
 
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { Badge } from "../components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "../components/ui/avatar";
-import { Card, CardContent, CardHeader } from "../components/ui/card";
-import { DataTable } from "../components/ui/data-table";
+import { Button } from "../../../components/ui/button";
+import { Input } from "../../../components/ui/input";
+import { Badge } from "../../../components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
+import { Card, CardContent, CardHeader } from "../../../components/ui/card";
+import { DataTable } from "../../../components/ui/data-table";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../components/ui/dropdown-menu";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from "../components/ui/sheet";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "../components/ui/dialog";
-import { Label } from "../components/ui/label";
+} from "../../../components/ui/dropdown-menu";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from "../../../components/ui/sheet";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "../../../components/ui/dialog";
+import { Label } from "../../../components/ui/label";
 import { Plus, Pencil, Trash2, MoreHorizontal, Copy, Check, Filter, X, Building2, Users, Download, RefreshCw, Loader2, AlertTriangle, History } from "lucide-react";
 import { toast } from 'sonner';
-import { SearchInput } from '../components/SearchInput';
-import { ConfirmDialog } from '../components/ui/confirm-dialog';
-import { ListEmptyState } from '../components/ListEmptyState';
-import { generateCSV, downloadCSV } from '../utils/csvExport';
-import { TableSkeleton } from '../components/TableSkeleton';
-import { DevDebugSheet } from '../components/ui/dev-debug-sheet';
-import Can from '../components/Can';
-import { ActivityTrailSheet } from '../components/activityTrail/ActivityTrailSheet';
-import { useRowActivityTrail } from '../components/activityTrail/useRowActivityTrail';
-import { AUDIT_RECORDING_STARTED_ON_PHASE_2 } from '../components/activityTrail/constants';
-import { BACKSTAGE_SCOPED_RECORD } from '../utils/permissions';
-import { auditColumns } from '../components/auditColumns';
-import { AuditMeta } from '../components/AuditMeta';
-import { normalizeAudit, auditCsvFields } from '../utils/audit';
-import type { PaginateParams } from "../types";
+import { SearchInput } from '../../../components/SearchInput';
+import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
+import { ListEmptyState } from '../../../components/ListEmptyState';
+import { generateCSV, downloadCSV } from '../../../utils/csvExport';
+import { TableSkeleton } from '../../../components/TableSkeleton';
+import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
+import Can from '../../../components/Can';
+import { ActivityTrailSheet } from '../../../components/activityTrail/ActivityTrailSheet';
+import { useRowActivityTrail } from '../../../components/activityTrail/useRowActivityTrail';
+import { AUDIT_RECORDING_STARTED_ON_PHASE_2 } from '../../../components/activityTrail/constants';
+import { BACKSTAGE_SCOPED_RECORD } from '../../../utils/permissions';
+import { auditColumns } from '../../../components/auditColumns';
+import { AuditMeta } from '../../../components/AuditMeta';
+import { normalizeAudit, auditCsvFields } from '../../../utils/audit';
+import type { PaginateParams } from "../../../types";
 import type { ColumnDef } from "@tanstack/react-table";
-import { readStoredPerpage } from '../utils/pageRange';
+import { readStoredPerpage } from '../../../utils/pageRange';
 
 interface UserBU {
   id: string;

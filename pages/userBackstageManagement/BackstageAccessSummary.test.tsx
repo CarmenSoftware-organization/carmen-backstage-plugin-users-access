@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { BackstageAccessSummary } from './BackstageAccessSummary';
-import type { BackstageUserRegistrySummary } from '../../types';
+import type { BackstageUserRegistrySummary } from '../../../../types';
 
 const summary = (overrides: Partial<BackstageUserRegistrySummary> = {}): BackstageUserRegistrySummary => ({
   holders: 137,

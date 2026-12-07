@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -16,11 +16,11 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../context/AuthContext', () => ({
+vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
-vi.mock('../services/userService', () => ({
+vi.mock('../../../services/userService', () => ({
   default: {
     getById: vi.fn(),
     create: vi.fn(),
@@ -30,7 +30,7 @@ vi.mock('../services/userService', () => ({
     revokeAllMcpTokens: vi.fn().mockResolvedValue({ data: { revoked_count: 0 } }),
   },
 }));
-vi.mock('../services/businessUnitService', () => ({
+vi.mock('../../../services/businessUnitService', () => ({
   default: {
     getAll: vi.fn(),
     createUserBusinessUnit: vi.fn(),
@@ -39,7 +39,7 @@ vi.mock('../services/businessUnitService', () => ({
 }));
 
 import UserEdit from './UserEdit';
-import userService from '../services/userService';
+import userService from '../../../services/userService';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

@@ -1,6 +1,6 @@
-import api from './api';
-import { buildQuery } from '../utils/buildQuery';
-import type { PaginateParams, RolesResponse, RolesSummaryData } from '../types';
+import api from '../../../services/api';
+import { buildQuery } from '../../../utils/buildQuery';
+import type { PaginateParams, RolesResponse, RolesSummaryData } from '../../../types';
 
 const defaultSearchFields = ['name', 'description'];
 

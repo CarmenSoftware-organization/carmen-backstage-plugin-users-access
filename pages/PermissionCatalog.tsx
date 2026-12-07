@@ -1,18 +1,18 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import Layout from '../components/Layout';
-import { PageHeader } from '../components/PageHeader';
-import permissionService from '../services/permissionService';
-import { parseApiError } from '../utils/errorParser';
-import { Badge } from '../components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { DevDebugSheet } from '../components/ui/dev-debug-sheet';
+import Layout from '../../../components/Layout';
+import { PageHeader } from '../../../components/PageHeader';
+import permissionService from '../../../services/permissionService';
+import { parseApiError } from '../../../utils/errorParser';
+import { Badge } from '../../../components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/card';
+import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
 import { ShieldCheck, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { EmptyState } from '../components/EmptyState';
-import { AuditMeta } from '../components/AuditMeta';
-import { latestActor } from '../utils/audit';
-import { useI18n } from '../hooks/useI18n';
-import type { PermissionCatalogItem } from '../types';
+import { EmptyState } from '../../../components/EmptyState';
+import { AuditMeta } from '../../../components/AuditMeta';
+import { latestActor } from '../../../utils/audit';
+import { useI18n } from '../../../hooks/useI18n';
+import type { PermissionCatalogItem } from '../../../types';
 
 const PermissionCatalog: React.FC = () => {
   const { t } = useI18n();

@@ -1,10 +1,10 @@
-import { Card } from '../../components/ui/card';
-import { Skeleton } from '../../components/ui/skeleton';
-import { Avatar, AvatarFallback, AvatarImage } from '../../components/ui/avatar';
-import { FetchErrorState } from '../../components/FetchErrorState';
-import { cn } from '../../lib/utils';
-import type { NewestUser, UserSummaryData } from '../../types';
-import { useI18n } from '../../hooks/useI18n';
+import { Card } from '../../../../components/ui/card';
+import { Skeleton } from '../../../../components/ui/skeleton';
+import { Avatar, AvatarFallback, AvatarImage } from '../../../../components/ui/avatar';
+import { FetchErrorState } from '../../../../components/FetchErrorState';
+import { cn } from '../../../../lib/utils';
+import type { NewestUser, UserSummaryData } from '../../../../types';
+import { useI18n } from '../../../../hooks/useI18n';
 
 export interface FaceItem {
   id: string;

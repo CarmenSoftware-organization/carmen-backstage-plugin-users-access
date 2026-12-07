@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Ban, KeyRound } from 'lucide-react';
 import { toast } from 'sonner';
-import { useI18n } from '../../hooks/useI18n';
-import { useAuth } from '../../context/AuthContext';
-import userService from '../../services/userService';
-import { getErrorDetail } from '../../utils/errorParser';
-import { formatStatusTime } from '../../utils/applicationStatus';
-import type { McpTokenRow } from '../../types';
-import Can from '../../components/Can';
-import { EmptyState } from '../../components/EmptyState';
-import { TableSkeleton } from '../../components/TableSkeleton';
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
-import { ConfirmDialog } from '../../components/ui/confirm-dialog';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../components/ui/table';
+import { useI18n } from '../../../../hooks/useI18n';
+import { useAuth } from '../../../../context/AuthContext';
+import userService from '../../../../services/userService';
+import { getErrorDetail } from '../../../../utils/errorParser';
+import { formatStatusTime } from '../../../../utils/applicationStatus';
+import type { McpTokenRow } from '../../../../types';
+import Can from '../../../../components/Can';
+import { EmptyState } from '../../../../components/EmptyState';
+import { TableSkeleton } from '../../../../components/TableSkeleton';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../../components/ui/table';
 
 type McpTokenStatus = 'active' | 'expired' | 'revoked';
 

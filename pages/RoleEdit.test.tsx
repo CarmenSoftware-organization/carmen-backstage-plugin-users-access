@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route, createMemoryRouter, RouterProvider } from 'react-router-dom';
 
 // Mock the shell so no AuthContext/Sidebar is needed.
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -16,7 +16,7 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../context/AuthContext', () => ({
+vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
@@ -30,7 +30,7 @@ vi.mock('../services/roleService', () => ({
   },
 }));
 
-vi.mock('../services/permissionService', () => ({
+vi.mock('../../../services/permissionService', () => ({
   default: {
     getCatalog: vi.fn(),
   },
@@ -38,7 +38,7 @@ vi.mock('../services/permissionService', () => ({
 
 import RoleEdit from './RoleEdit';
 import roleService from '../services/roleService';
-import permissionService from '../services/permissionService';
+import permissionService from '../../../services/permissionService';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

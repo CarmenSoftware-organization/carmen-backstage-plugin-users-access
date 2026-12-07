@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { cn } from '../lib/utils';
-import { useUserSearch } from '../hooks/useUserSearch';
-import type { UserOption } from '../types';
-import { useI18n } from '../hooks/useI18n';
-import { useTypeahead } from './typeahead/useTypeahead';
-import { TypeaheadAnnouncer, TypeaheadFooter, TypeaheadStatus } from './typeahead/TypeaheadStatus';
+import { cn } from '../../../lib/utils';
+import { useUserSearch } from '../../../hooks/useUserSearch';
+import type { UserOption } from '../../../types';
+import { useI18n } from '../../../hooks/useI18n';
+import { useTypeahead } from '../../../components/typeahead/useTypeahead';
+import { TypeaheadAnnouncer, TypeaheadFooter, TypeaheadStatus } from '../../../components/typeahead/TypeaheadStatus';
 
 interface UserPickerProps {
   value: UserOption | null;
