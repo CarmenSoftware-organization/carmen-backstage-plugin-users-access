@@ -1,9 +1,13 @@
-import { Card } from '../../../../components/ui/card';
-import { Badge } from '../../../../components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '../../../../components/ui/avatar';
-import { AuditMeta } from '../../../../components/AuditMeta';
-import type { NormalizedAudit } from '../../../../utils/audit';
-import { useI18n } from '../../../../hooks/useI18n';
+import {
+  Card,
+  Badge,
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  AuditMeta,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import type { NormalizedAudit } from '@carmen/backstage-plugin-sdk/utils';
 
 interface UserIdentityHeroProps {
   name: string;

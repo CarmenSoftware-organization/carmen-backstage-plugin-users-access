@@ -1,6 +1,6 @@
-import { Card } from '../../../../components/ui/card';
+import { Card } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
 import { ScopeRail } from '../userBackstageManagement/roleChips';
-import { useI18n } from '../../../../hooks/useI18n';
 
 /**
  * How far one holder's platform privilege reaches, derived from their assignments.

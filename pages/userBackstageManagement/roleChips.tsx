@@ -1,8 +1,8 @@
-import { Badge } from '../../../../components/ui/badge';
-import { cn } from '../../../../lib/utils';
-import type { BackstageUserRoleAssignment } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { TFunction } from '../../../../i18n/types';
+import { Badge } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import type { TFunction } from '@carmen/backstage-plugin-sdk/i18n';
+import type { BackstageUserRoleAssignment } from '@carmen/backstage-plugin-sdk/types';
 
 /** True when any assignment is platform-wide — the widest blast radius a holder can have. */
 export function hasBackstageWide(roles: BackstageUserRoleAssignment[]): boolean {

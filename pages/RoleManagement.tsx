@@ -1,35 +1,52 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Button,
+  Badge,
+  Card,
+  CardContent,
+  CardHeader,
+  DataTable,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetTrigger,
+  SearchInput,
+  ConfirmDialog,
+  TableSkeleton,
+  DevDebugSheet,
+  Can,
+  ListEmptyState,
+  auditColumns,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { permissionService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  getErrorDetail,
+  devLog,
+  parseApiError,
+  generateCSV,
+  downloadCSV,
+  normalizeAudit,
+  auditCsvFields,
+  readStoredPerpage,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { RolesSummaryData, PaginateParams } from '@carmen/backstage-plugin-sdk/types';
 import { useNavigate, Link } from 'react-router-dom';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
 import { RolesAccessSummary } from './roleManagement/RolesAccessSummary';
-import type { RolesSummaryData } from '../../../types';
 import roleService from '../services/roleService';
-import permissionService from '../../../services/permissionService';
 import { RoleReachCell } from './roleManagement/RoleReachCell';
-import { getErrorDetail, devLog, parseApiError } from '../../../utils/errorParser';
-import { Button } from '../../../components/ui/button';
-import { Badge } from '../../../components/ui/badge';
-import { Card, CardContent, CardHeader } from '../../../components/ui/card';
-import { DataTable } from '../../../components/ui/data-table';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../../components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '../../../components/ui/sheet';
 import { Plus, Pencil, Trash2, MoreHorizontal, Filter, X, ShieldCheck, Download, BookOpen } from 'lucide-react';
 import { toast } from 'sonner';
-import { SearchInput } from '../../../components/SearchInput';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { generateCSV, downloadCSV } from '../../../utils/csvExport';
-import { TableSkeleton } from '../../../components/TableSkeleton';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import Can from '../../../components/Can';
-import { ListEmptyState } from '../../../components/ListEmptyState';
-import { auditColumns } from '../../../components/auditColumns';
-import { useI18n } from '../../../hooks/useI18n';
-import { normalizeAudit, auditCsvFields } from '../../../utils/audit';
-import type { PaginateParams } from '../../../types';
 import type { ColumnDef } from '@tanstack/react-table';
-import { readStoredPerpage } from '../../../utils/pageRange';
 
 // List-row shape — extends Role with the server-provided permission_count
 interface RoleRow {

@@ -3,7 +3,11 @@ import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import type { BackstageUserRow, BackstageUserRoleAssignment } from '../../../types';
+import { clusterService } from '@carmen/backstage-plugin-sdk/api';
+import type {
+  BackstageUserRow,
+  BackstageUserRoleAssignment,
+} from '@carmen/backstage-plugin-sdk/types';
 
 beforeAll(() => {
   if (!Element.prototype.hasPointerCapture) Element.prototype.hasPointerCapture = () => false;
@@ -78,7 +82,6 @@ import UserBackstageManagement from './UserBackstageManagement';
 import userBackstageService from '../services/userBackstageService';
 import userRoleService from '../services/userRoleService';
 import roleService from '../services/roleService';
-import clusterService from '../../../services/clusterService';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

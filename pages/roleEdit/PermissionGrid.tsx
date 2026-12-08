@@ -1,7 +1,6 @@
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { cn } from '../../../../lib/utils';
-import { useI18n } from '../../../../hooks/useI18n';
+import { Badge, Button } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
 import { isEscalationKey } from '../../utils/permissionRisk';
 import { groupGrantRows, resourceMeta } from './grantGroups';
 

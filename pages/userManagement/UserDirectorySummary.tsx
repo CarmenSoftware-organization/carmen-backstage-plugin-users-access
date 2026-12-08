@@ -1,10 +1,14 @@
-import { Card } from '../../../../components/ui/card';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import { Avatar, AvatarFallback, AvatarImage } from '../../../../components/ui/avatar';
-import { FetchErrorState } from '../../../../components/FetchErrorState';
-import { cn } from '../../../../lib/utils';
-import type { NewestUser, UserSummaryData } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
+import {
+  Card,
+  Skeleton,
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  FetchErrorState,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import type { NewestUser, UserSummaryData } from '@carmen/backstage-plugin-sdk/types';
 
 export interface FaceItem {
   id: string;

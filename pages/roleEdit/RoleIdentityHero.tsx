@@ -1,10 +1,8 @@
 import { ShieldCheck, AlertTriangle } from 'lucide-react';
-import { Card } from '../../../../components/ui/card';
-import { Badge } from '../../../../components/ui/badge';
-import { AuditMeta } from '../../../../components/AuditMeta';
-import type { NormalizedAudit } from '../../../../utils/audit';
-import type { TFunction } from '../../../../i18n/types';
-import { useI18n } from '../../../../hooks/useI18n';
+import { Card, Badge, AuditMeta } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import type { NormalizedAudit } from '@carmen/backstage-plugin-sdk/utils';
+import type { TFunction } from '@carmen/backstage-plugin-sdk/i18n';
 
 const resourceOf = (key: string) => {
   const i = key.indexOf('.');

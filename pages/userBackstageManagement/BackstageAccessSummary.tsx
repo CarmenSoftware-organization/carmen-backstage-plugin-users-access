@@ -1,10 +1,8 @@
-import { Card } from '../../../../components/ui/card';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import { FetchErrorState } from '../../../../components/FetchErrorState';
+import { Card, Skeleton, FetchErrorState } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import type { BackstageUserRegistrySummary } from '@carmen/backstage-plugin-sdk/types';
 import { AlertTriangle, Info } from 'lucide-react';
-import { cn } from '../../../../lib/utils';
-import type { BackstageUserRegistrySummary } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
 
 interface BackstageAccessSummaryProps {
   /**

@@ -69,10 +69,10 @@ vi.mock('../../../services/userService', () => ({
 }));
 
 import SuperAdminManagement from './SuperAdminManagement';
-import PrivateRoute from '../../../components/PrivateRoute';
-import { FeatureFlagProvider } from '../../../context/FeatureFlagContext';
+import { PrivateRoute } from '@carmen/backstage-plugin-sdk/ui';
+import { FeatureFlagProvider } from '@carmen/backstage-plugin-sdk/hooks';
+import { userService } from '@carmen/backstage-plugin-sdk/api';
 import superAdminService from '../services/superAdminService';
-import userService from '../../../services/userService';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

@@ -1,10 +1,10 @@
-import api from '../../../services/api';
-import { buildQuery } from '../../../utils/buildQuery';
+import { api } from '@carmen/backstage-plugin-sdk/api';
+import { buildQuery } from '@carmen/backstage-plugin-sdk/utils';
 import type {
   PaginateParams,
   BackstageUserScope,
   BackstageUsersResponse,
-} from '../../../types';
+} from '@carmen/backstage-plugin-sdk/types';
 
 const defaultSearchFields = ['username', 'email'];
 

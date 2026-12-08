@@ -54,7 +54,7 @@ vi.mock('../../../services/userService', () => ({
 }));
 
 import UserManagement from './UserManagement';
-import userService from '../../../services/userService';
+import { userService } from '@carmen/backstage-plugin-sdk/api';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

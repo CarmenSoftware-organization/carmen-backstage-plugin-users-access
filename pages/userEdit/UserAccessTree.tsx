@@ -1,14 +1,20 @@
 import { Link } from 'react-router-dom';
 import { Building2, Network, Plus, Trash2 } from 'lucide-react';
-import { Card, CardContent, CardHeader } from '../../../../components/ui/card';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import Can from '../../../../components/Can';
-import { AuditMeta } from '../../../../components/AuditMeta';
-import { HIT_SLOP_44 } from '../../../../lib/hitSlop';
-import { UNRESOLVED_CLUSTER_ID } from '../../../../utils/permissions';
-import { latestActor } from '../../../../utils/audit';
-import { useI18n } from '../../../../hooks/useI18n';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  Badge,
+  Button,
+  Can,
+  AuditMeta,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  HIT_SLOP_44,
+  UNRESOLVED_CLUSTER_ID,
+  latestActor,
+} from '@carmen/backstage-plugin-sdk/utils';
 import { en } from '../../i18n/en';
 
 export interface AccessCluster {

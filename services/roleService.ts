@@ -1,6 +1,10 @@
-import api from '../../../services/api';
-import { buildQuery } from '../../../utils/buildQuery';
-import type { PaginateParams, RolesResponse, RolesSummaryData } from '../../../types';
+import { api } from '@carmen/backstage-plugin-sdk/api';
+import { buildQuery } from '@carmen/backstage-plugin-sdk/utils';
+import type {
+  PaginateParams,
+  RolesResponse,
+  RolesSummaryData,
+} from '@carmen/backstage-plugin-sdk/types';
 
 const defaultSearchFields = ['name', 'description'];
 

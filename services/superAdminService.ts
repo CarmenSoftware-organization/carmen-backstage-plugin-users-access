@@ -1,4 +1,4 @@
-import api from '../../../services/api';
+import { api } from '@carmen/backstage-plugin-sdk/api';
 
 const superAdminService = {
   list: async () => {
