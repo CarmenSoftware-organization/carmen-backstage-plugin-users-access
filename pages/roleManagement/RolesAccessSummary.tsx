@@ -1,12 +1,10 @@
 import { Fragment } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Card } from '../../../../components/ui/card';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import { FetchErrorState } from '../../../../components/FetchErrorState';
-import { cn } from '../../../../lib/utils';
-import type { RolesSummaryData } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
+import { Card, Skeleton, FetchErrorState } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import type { RolesSummaryData } from '@carmen/backstage-plugin-sdk/types';
 
 interface RolesAccessSummaryProps {
   summary: RolesSummaryData | null;

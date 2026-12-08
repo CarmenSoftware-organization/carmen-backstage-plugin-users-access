@@ -1,4 +1,4 @@
-import { cn } from '../../../../lib/utils';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
 import { isEscalationKey } from '../../utils/permissionRisk';
 import { groupGrantRows } from './grantGroups';
 import type { PermissionGridRow } from './PermissionGrid';

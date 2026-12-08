@@ -2,7 +2,8 @@ import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { UserOption } from '../../../../types';
+import { clusterService } from '@carmen/backstage-plugin-sdk/api';
+import type { UserOption } from '@carmen/backstage-plugin-sdk/types';
 
 // vi.hoisted is REQUIRED: vi.mock is hoisted above const declarations, so a plain
 // `const toast = {...}` throws "Cannot access 'toast' before initialization".
@@ -35,7 +36,6 @@ vi.mock('../../components/UserPicker', () => ({
 import { GrantAccessDialog } from './GrantAccessDialog';
 import userBackstageService from '../../services/userBackstageService';
 import roleService from '../../services/roleService';
-import clusterService from '../../../../services/clusterService';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

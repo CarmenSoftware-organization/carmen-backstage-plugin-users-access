@@ -39,7 +39,7 @@ vi.mock('../../../services/businessUnitService', () => ({
 }));
 
 import UserEdit from './UserEdit';
-import userService from '../../../services/userService';
+import { userService } from '@carmen/backstage-plugin-sdk/api';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

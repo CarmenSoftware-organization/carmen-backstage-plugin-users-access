@@ -1,29 +1,40 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
+import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Button,
+  Badge,
+  Card,
+  Avatar,
+  AvatarFallback,
+  Skeleton,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  SearchInput,
+  ConfirmDialog,
+  ListEmptyState,
+  DevDebugSheet,
+  AuditMeta,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  parseApiError,
+  generateCSV,
+  downloadCSV,
+  cn,
+  normalizeAudit,
+  auditCsvFields,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { SuperAdmin, UserOption } from '@carmen/backstage-plugin-sdk/types';
 import superAdminService from '../services/superAdminService';
-import { useAuth } from '../../../context/AuthContext';
-import { parseApiError } from '../../../utils/errorParser';
-import { generateCSV, downloadCSV } from '../../../utils/csvExport';
-import { Button } from '../../../components/ui/button';
-import { Badge } from '../../../components/ui/badge';
-import { Card } from '../../../components/ui/card';
-import { Avatar, AvatarFallback } from '../../../components/ui/avatar';
-import { Skeleton } from '../../../components/ui/skeleton';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '../../../components/ui/dialog';
 import { UserPicker } from '../components/UserPicker';
 import { ShieldAlert, Trash2, Plus, Loader2, Download } from 'lucide-react';
 import { toast } from 'sonner';
-import { SearchInput } from '../../../components/SearchInput';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { ListEmptyState } from '../../../components/ListEmptyState';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import { cn } from '../../../lib/utils';
-import { AuditMeta } from '../../../components/AuditMeta';
-import { normalizeAudit, auditCsvFields } from '../../../utils/audit';
-import type { SuperAdmin, UserOption } from '../../../types';
-import { useI18n } from '../../../hooks/useI18n';
 
 // The name to show for a row. Falls back to email, then to nothing at all —
 // deliberately NOT to a phrase like "Unknown user": when the frontend is deployed

@@ -1,38 +1,49 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Button,
+  Input,
+  Label,
+  Badge,
+  Textarea,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  DevDebugSheet,
+  EmptyState,
+  FetchErrorState,
+  Can,
+  BackLink,
+  Skeleton,
+  resourceRank,
+  ReadOnlyField,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useUnsavedChanges, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { permissionService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  validateField,
+  parseApiError,
+  isNotFoundError,
+  devLog,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+  normalizeAudit,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { PermissionCatalogItem } from '@carmen/backstage-plugin-sdk/types';
 import { useParams, useNavigate } from 'react-router-dom';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
 import roleService from '../services/roleService';
 import { RoleIdentityHero } from './roleEdit/RoleIdentityHero';
-import permissionService from '../../../services/permissionService';
-import { Button } from '../../../components/ui/button';
-import { Input } from '../../../components/ui/input';
-import { Label } from '../../../components/ui/label';
-import { Badge } from '../../../components/ui/badge';
-import { Textarea } from '../../../components/ui/textarea';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import { EmptyState } from '../../../components/EmptyState';
-import { FetchErrorState } from '../../../components/FetchErrorState';
-import Can from '../../../components/Can';
 import { Save, Pencil, X, Loader2, SearchX } from 'lucide-react';
-import { BackLink } from '../../../components/BackLink';
 import { toast } from 'sonner';
-import { validateField } from '../../../utils/validation';
-import { parseApiError, isNotFoundError, devLog } from '../../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../utils/docVersion';
-import { normalizeAudit } from '../../../utils/audit';
-import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
-import { Skeleton } from '../../../components/ui/skeleton';
 import { PermissionGrid } from './roleEdit/PermissionGrid';
 import { AccessShapeStrip } from './roleEdit/AccessShapeStrip';
 import { ESCALATION_KEYS } from '../utils/permissionRisk';
 import { actionRank } from '../utils/permissionOrder';
-import { resourceRank } from '../../../components/nav/backstageNav';
-import { ReadOnlyField } from '../../../components/ReadOnlyField';
-import type { PermissionCatalogItem } from '../../../types';
-import { useI18n } from '../../../hooks/useI18n';
 
 interface RoleFormData {
   name: string;

@@ -1,39 +1,53 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
-import { useI18n } from '../../../hooks/useI18n';
+import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Can,
+  ActivityTrailSheet,
+  AUDIT_RECORDING_STARTED_ON_PHASE_2,
+  Button,
+  Input,
+  Label,
+  Badge,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DevDebugSheet,
+  BackLink,
+  EmptyState,
+  ConfirmDialog,
+  Skeleton,
+  ReadOnlyField,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useUnsavedChanges, useAuth } from '@carmen/backstage-plugin-sdk/hooks';
+import { userService, businessUnitService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  fetchAllBusinessUnits,
+  validateField,
+  getErrorDetail,
+  isNotFoundError,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+  normalizeAudit,
+  UNRESOLVED_CLUSTER_ID,
+  BACKSTAGE_SCOPED_RECORD,
+} from '@carmen/backstage-plugin-sdk/utils';
 import { useParams, useNavigate } from "react-router-dom";
-import Layout from "../../../components/Layout";
-import { PageHeader } from "../../../components/PageHeader";
-import userService from "../../../services/userService";
-import businessUnitService from "../../../services/businessUnitService";
-import { fetchAllBusinessUnits } from '../../../utils/fetchAllBusinessUnits';
-import Can from "../../../components/Can";
-import { ActivityTrailSheet } from '../../../components/activityTrail/ActivityTrailSheet';
-import { AUDIT_RECORDING_STARTED_ON_PHASE_2 } from '../../../components/activityTrail/constants';
-import { Button } from "../../../components/ui/button";
-import { Input } from "../../../components/ui/input";
-import { Label } from "../../../components/ui/label";
-import { Badge } from "../../../components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "../../../components/ui/dialog";
-import { DevDebugSheet } from "../../../components/ui/dev-debug-sheet";
 import { Save, Pencil, X, Plus, Loader2, KeyRound, SearchX } from "lucide-react";
-import { BackLink } from '../../../components/BackLink';
-import { EmptyState } from "../../../components/EmptyState";
 import { UserIdentityHero } from "./userEdit/UserIdentityHero";
 import { UserAccessTree } from "./userEdit/UserAccessTree";
 import { UserMcpTokensCard } from "./userEdit/UserMcpTokensCard";
 import { toast } from 'sonner';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { validateField } from '../../../utils/validation';
-import { getErrorDetail, isNotFoundError } from '../../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../utils/docVersion';
-import { normalizeAudit } from '../../../utils/audit';
-import { UNRESOLVED_CLUSTER_ID, BACKSTAGE_SCOPED_RECORD } from '../../../utils/permissions';
-import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
-import { Skeleton } from '../../../components/ui/skeleton';
-import { ReadOnlyField } from '../../../components/ReadOnlyField';
-import { useAuth } from '../../../context/AuthContext';
 
 interface UserBusinessUnit {
   id: string;

@@ -38,7 +38,7 @@ vi.mock('../../../services/permissionService', () => ({
 
 import RoleEdit from './RoleEdit';
 import roleService from '../services/roleService';
-import permissionService from '../../../services/permissionService';
+import { permissionService } from '@carmen/backstage-plugin-sdk/api';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

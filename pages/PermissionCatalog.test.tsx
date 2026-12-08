@@ -20,8 +20,8 @@ vi.mock('../../../services/permissionService', () => ({
 }));
 
 import PermissionCatalog from './PermissionCatalog';
-import permissionService from '../../../services/permissionService';
-import type { PermissionCatalogItem } from '../../../types';
+import { permissionService } from '@carmen/backstage-plugin-sdk/api';
+import type { PermissionCatalogItem } from '@carmen/backstage-plugin-sdk/types';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

@@ -1,5 +1,5 @@
-import api from '../../../services/api';
-import type { UserRoleAssignment, Scope } from '../../../types';
+import { api } from '@carmen/backstage-plugin-sdk/api';
+import type { UserRoleAssignment, Scope } from '@carmen/backstage-plugin-sdk/types';
 
 const userRoleService = {
   list: async (userId: string): Promise<UserRoleAssignment[]> => {

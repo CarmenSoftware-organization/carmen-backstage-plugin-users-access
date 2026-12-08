@@ -1,50 +1,67 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
-import { useNavigate, Link } from "react-router-dom";
-import Layout from "../../../components/Layout";
-import { PageHeader } from "../../../components/PageHeader";
-import { UserDirectorySummary } from "./userManagement/UserDirectorySummary";
-import type { UserSummaryData } from "../../../types";
-import userService from "../../../services/userService";
-import { getErrorDetail, devLog } from '../../../utils/errorParser';
-import { useAuth } from '../../../context/AuthContext';
-import { useI18n } from '../../../hooks/useI18n';
-
-import { Button } from "../../../components/ui/button";
-import { Input } from "../../../components/ui/input";
-import { Badge } from "../../../components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
-import { Card, CardContent, CardHeader } from "../../../components/ui/card";
-import { DataTable } from "../../../components/ui/data-table";
 import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Button,
+  Input,
+  Badge,
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  Card,
+  CardContent,
+  CardHeader,
+  DataTable,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../../../components/ui/dropdown-menu";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from "../../../components/ui/sheet";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "../../../components/ui/dialog";
-import { Label } from "../../../components/ui/label";
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetTrigger,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  Label,
+  SearchInput,
+  ConfirmDialog,
+  ListEmptyState,
+  TableSkeleton,
+  DevDebugSheet,
+  Can,
+  ActivityTrailSheet,
+  useRowActivityTrail,
+  AUDIT_RECORDING_STARTED_ON_PHASE_2,
+  auditColumns,
+  AuditMeta,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { userService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  getErrorDetail,
+  devLog,
+  generateCSV,
+  downloadCSV,
+  BACKSTAGE_SCOPED_RECORD,
+  normalizeAudit,
+  auditCsvFields,
+  readStoredPerpage,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { UserSummaryData, PaginateParams } from '@carmen/backstage-plugin-sdk/types';
+import { useNavigate, Link } from "react-router-dom";
+import { UserDirectorySummary } from "./userManagement/UserDirectorySummary";
+
 import { Plus, Pencil, Trash2, MoreHorizontal, Copy, Check, Filter, X, Building2, Users, Download, RefreshCw, Loader2, AlertTriangle, History } from "lucide-react";
 import { toast } from 'sonner';
-import { SearchInput } from '../../../components/SearchInput';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { ListEmptyState } from '../../../components/ListEmptyState';
-import { generateCSV, downloadCSV } from '../../../utils/csvExport';
-import { TableSkeleton } from '../../../components/TableSkeleton';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import Can from '../../../components/Can';
-import { ActivityTrailSheet } from '../../../components/activityTrail/ActivityTrailSheet';
-import { useRowActivityTrail } from '../../../components/activityTrail/useRowActivityTrail';
-import { AUDIT_RECORDING_STARTED_ON_PHASE_2 } from '../../../components/activityTrail/constants';
-import { BACKSTAGE_SCOPED_RECORD } from '../../../utils/permissions';
-import { auditColumns } from '../../../components/auditColumns';
-import { AuditMeta } from '../../../components/AuditMeta';
-import { normalizeAudit, auditCsvFields } from '../../../utils/audit';
-import type { PaginateParams } from "../../../types";
 import type { ColumnDef } from "@tanstack/react-table";
-import { readStoredPerpage } from '../../../utils/pageRange';
 
 interface UserBU {
   id: string;

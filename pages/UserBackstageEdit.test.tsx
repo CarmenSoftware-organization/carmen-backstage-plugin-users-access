@@ -32,11 +32,10 @@ vi.mock('../services/roleService', () => ({ default: { getAll: vi.fn() } }));
 vi.mock('../../../services/clusterService', () => ({ default: { getAll: vi.fn() } }));
 
 import UserBackstageEdit from './UserBackstageEdit';
-import userService from '../../../services/userService';
+import { userService, clusterService } from '@carmen/backstage-plugin-sdk/api';
 import userRoleService from '../services/userRoleService';
 import userBackstageService from '../services/userBackstageService';
 import roleService from '../services/roleService';
-import clusterService from '../../../services/clusterService';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

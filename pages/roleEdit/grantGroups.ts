@@ -1,6 +1,6 @@
 import { History, BadgeCheck } from 'lucide-react';
-import { resourceNavMeta, type ResourceNavMeta } from '../../../../components/nav/backstageNav';
-import type { TKey } from '../../../../i18n/types';
+import { resourceNavMeta, type ResourceNavMeta } from '@carmen/backstage-plugin-sdk/ui';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
 import type { PermissionGridRow } from './PermissionGrid';
 
 /**
